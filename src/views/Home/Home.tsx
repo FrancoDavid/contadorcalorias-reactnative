@@ -1,12 +1,14 @@
 import React from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { View, StyleSheet } from "react-native";
 
 import Header from "../../components/Header";
+import CallAction from "../../components/CallAction/CallAction";
 
 const Home = () => {
   return (
     <View style={styles.container}>
       <Header />
+      <CallAction />
     </View>
   );
 };
