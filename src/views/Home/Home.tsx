@@ -1,14 +1,22 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 
+import Header from "../../components/Header";
+
 const Home = () => {
   return (
-    <View>
-      <Text>Soy home</Text>
+    <View style={styles.container}>
+      <Header />
     </View>
   );
 };
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  container: {
+    padding: 15,
+    backgroundColor: "white",
+    flex: 1,
+  },
+});
 
 export default Home;
