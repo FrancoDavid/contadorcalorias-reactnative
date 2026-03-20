@@ -1,14 +1,23 @@
-import React from "react";
+import React, { useCallback } from "react";
 import { View, StyleSheet } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 import Header from "../../components/Header";
 import CallAction from "../../components/CallAction/CallAction";
 
+import { AddFoodNavigationProps } from "../../types";
+
 const Home = () => {
+  const { navigate } = useNavigation<AddFoodNavigationProps>();
+
+  const handleAddFoodRedirect = useCallback(() => {
+    navigate("AddFood");
+  }, []);
+
   return (
     <View style={styles.container}>
       <Header />
-      <CallAction />
+      <CallAction title="Calories" onCallAction={handleAddFoodRedirect} />
     </View>
   );
 };

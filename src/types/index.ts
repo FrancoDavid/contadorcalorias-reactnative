@@ -9,3 +9,8 @@ export type AddFoodNavigationProps = NativeStackNavigationProp<
   RootStackParams,
   "Home"
 >;
+
+export type AddFoodModalProps = {
+  onClose: () => void;
+  visible: boolean;
+};
