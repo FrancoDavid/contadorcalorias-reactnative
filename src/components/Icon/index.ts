@@ -1,1 +1,1 @@
-export { IconPlus } from "./Icon";
+export { IconPlus, IconBack } from "./Icon";

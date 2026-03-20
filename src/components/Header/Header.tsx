@@ -1,5 +1,9 @@
-import React from "react";
+import { useNavigation } from "@react-navigation/native";
+import { Button } from "@rneui/themed";
+import React, { useMemo } from "react";
 import { StyleSheet, View, Text, Image } from "react-native";
+
+import { IconBack } from "../Icon/Icon";
 
 const staticInfoUser = {
   name: "Link",
@@ -8,8 +12,21 @@ const staticInfoUser = {
 };
 
 const Header = () => {
+  const { canGoBack, goBack } = useNavigation();
+
+  const handleBackPress = () => {
+    goBack();
+  };
+
   return (
     <View style={styles.container}>
+      {canGoBack() && (
+        <View>
+          <Button size="sm" type="clear" onPress={handleBackPress}>
+            <IconBack color="black" />
+          </Button>
+        </View>
+      )}
       <View style={styles.contentLeft}>
         <Text style={styles.title}>Hello {staticInfoUser.name}</Text>
         <Text style={styles.subtitle}>Welcome back to your goal</Text>
