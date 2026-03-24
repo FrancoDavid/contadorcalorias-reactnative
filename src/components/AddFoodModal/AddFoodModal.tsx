@@ -2,7 +2,8 @@ import React, { FC, useEffect, useMemo, useState } from "react";
 import { Modal, StyleSheet, View, Text } from "react-native";
 
 import { Button, Input } from "@rneui/themed";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+
+import useFoodStorage from "../../hooks/useFoodStorage";
 
 import { AddFoodModalProps } from "../../types";
 import { IconClose, IconPlus } from "../Icon/Icon";
@@ -13,6 +14,7 @@ const AddFoodModal: FC<AddFoodModalProps> = ({ onClose, visible }) => {
     name: "",
     amount: "",
   });
+  const { onSavedFood } = useFoodStorage();
 
   const handleFormChange = (type: string) => (text: string) => {
     setFoodForm((prev) => {
@@ -22,9 +24,16 @@ const AddFoodModal: FC<AddFoodModalProps> = ({ onClose, visible }) => {
       };
     });
   };
-
-  const handleAddPress = () => {
-    onClose();
+  const handleAddPress = async () => {
+    try {
+      await onSavedFood(foodForm);
+      onClose(true);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+  const handleModalClose = (should: boolean) => () => {
+    onClose(should);
   };
 
   const isAddDisabled = useMemo(() => {
@@ -42,14 +51,14 @@ const AddFoodModal: FC<AddFoodModalProps> = ({ onClose, visible }) => {
   return (
     <Modal
       visible={visible}
-      onRequestClose={onClose}
+      onRequestClose={handleModalClose(false)}
       transparent
       animationType="slide"
     >
       <View style={styles.container}>
         <View style={styles.content}>
           <View style={styles.header}>
-            <Button type="clear" onPress={onClose}>
+            <Button type="clear" onPress={handleModalClose(false)}>
               <IconClose color="black" />
             </Button>
           </View>

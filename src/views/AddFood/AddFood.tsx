@@ -1,18 +1,22 @@
 import React, { useCallback, useState } from "react";
-import { View, StyleSheet } from "react-native";
+import { View, StyleSheet, Alert } from "react-native";
 
 import Header from "../../components/Header";
 import CallAction from "../../components/CallAction/CallAction";
 import Search from "../../components/Search";
 import AddFoodModal from "../../components/AddFoodModal";
 
+import useFoodStorage from "../../hooks/useFoodStorage";
+
 const AddFood = () => {
   const [showAddFoodModal, setShowAddFoodModal] = useState<boolean>(false);
+  const { onGetFoods } = useFoodStorage();
 
   const handleOpenAddFoodModal = useCallback(() => {
     setShowAddFoodModal(true);
   }, []);
-  const handleCloseAddFoodModal = useCallback(() => {
+  const handleCloseAddFoodModal = useCallback((shouldUpdate?: boolean) => {
+    shouldUpdate && Alert.alert("Add Food Success!");
     setShowAddFoodModal(false);
   }, []);
 

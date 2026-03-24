@@ -11,6 +11,12 @@ export type AddFoodNavigationProps = NativeStackNavigationProp<
 >;
 
 export type AddFoodModalProps = {
-  onClose: () => void;
+  onClose: (shouldUpated?: boolean) => void;
   visible: boolean;
+};
+
+export type Food = {
+  calories: string;
+  name: string;
+  amount: string;
 };
