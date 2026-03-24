@@ -1,4 +1,4 @@
-import React, { FC } from "react";
+import React, { FC, useEffect, useMemo, useState } from "react";
 import { Modal, StyleSheet, View, Text } from "react-native";
 import { Button, Input } from "@rneui/themed";
 
@@ -6,6 +6,33 @@ import { AddFoodModalProps } from "../../types";
 import { IconClose, IconPlus } from "../Icon/Icon";
 
 const AddFoodModal: FC<AddFoodModalProps> = ({ onClose, visible }) => {
+  const [foodForm, setFoodForm] = useState({
+    calories: "",
+    name: "",
+    amount: "",
+  });
+
+  const handleFormChange = (type: string) => (text: string) => {
+    setFoodForm((prev) => {
+      return {
+        ...prev,
+        [type]: text,
+      };
+    });
+  };
+
+  const isAddDisabled = useMemo(() => {
+    return (
+      foodForm.calories.trim() === "" ||
+      foodForm.amount.trim() === "" ||
+      foodForm.name.trim() === ""
+    );
+  }, [foodForm]);
+
+  useEffect(() => {
+    setFoodForm({ calories: "", name: "", amount: "" });
+  }, [visible]);
+
   return (
     <Modal
       visible={visible}
@@ -24,7 +51,10 @@ const AddFoodModal: FC<AddFoodModalProps> = ({ onClose, visible }) => {
             <Text style={styles.title}>Add Food</Text>
             <View style={styles.formItem}>
               <View style={styles.inputContainer}>
-                <Input />
+                <Input
+                  value={foodForm.calories}
+                  onChangeText={handleFormChange("calories")}
+                />
               </View>
               <View style={styles.legendContainer}>
                 <Text>Kcal</Text>
@@ -32,7 +62,10 @@ const AddFoodModal: FC<AddFoodModalProps> = ({ onClose, visible }) => {
             </View>
             <View style={styles.formItem}>
               <View style={styles.inputContainer}>
-                <Input />
+                <Input
+                  value={foodForm.name}
+                  onChangeText={handleFormChange("name")}
+                />
               </View>
               <View style={styles.legendContainer}>
                 <Text>Name</Text>
@@ -40,14 +73,17 @@ const AddFoodModal: FC<AddFoodModalProps> = ({ onClose, visible }) => {
             </View>
             <View style={styles.formItem}>
               <View style={styles.inputContainer}>
-                <Input />
+                <Input
+                  value={foodForm.amount}
+                  onChangeText={handleFormChange("amount")}
+                />
               </View>
               <View style={styles.legendContainer}>
                 <Text>Provision</Text>
               </View>
             </View>
           </View>
-          <Button>
+          <Button disabled={isAddDisabled}>
             <IconPlus /> Add
           </Button>
         </View>
