@@ -1,6 +1,8 @@
 import React, { FC, useEffect, useMemo, useState } from "react";
 import { Modal, StyleSheet, View, Text } from "react-native";
+
 import { Button, Input } from "@rneui/themed";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import { AddFoodModalProps } from "../../types";
 import { IconClose, IconPlus } from "../Icon/Icon";
@@ -19,6 +21,10 @@ const AddFoodModal: FC<AddFoodModalProps> = ({ onClose, visible }) => {
         [type]: text,
       };
     });
+  };
+
+  const handleAddPress = () => {
+    onClose();
   };
 
   const isAddDisabled = useMemo(() => {
@@ -83,7 +89,7 @@ const AddFoodModal: FC<AddFoodModalProps> = ({ onClose, visible }) => {
               </View>
             </View>
           </View>
-          <Button disabled={isAddDisabled}>
+          <Button disabled={isAddDisabled} onPress={handleAddPress}>
             <IconPlus /> Add
           </Button>
         </View>
